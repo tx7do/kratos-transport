@@ -88,7 +88,7 @@ CR+LF（即\r\n，0X0D0A）作为协议消息的终止。新行还用于标记PU
 
 ### 协议操作
 
-操作名是大小写不敏感的。详细的操作，参考[NATS Protocol](http://nats.io/documentation/internals/nats-protocol/)
+操作名是大小写不敏感的。详细的操作，参考[NATS Protocol](https://docs.nats.io/reference/protocols/client/)
 
 Client操作之后，Server都会给出相应的信息。
 
