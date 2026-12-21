@@ -3,10 +3,14 @@ package mcp
 import (
 	"context"
 	"errors"
+	"fmt"
+	"net"
+	"net/http"
 	"net/url"
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/go-kratos/kratos/v2/log"
 	kratosTransport "github.com/go-kratos/kratos/v2/transport"
@@ -49,6 +53,12 @@ type Server struct {
 
 	serverType ServerType
 	serverAddr string
+
+	httpMiddlewares []HTTPMiddleware
+	// outerServer 中间件模式下自建的 net/http.Server（绕开 mcp-go 内部监听，
+	// Stop 需单独关闭；无中间件时为 nil，走 StreamableHTTPServer.Start 原路径）。
+	outerServer   *http.Server
+	outerListener net.Listener // outerServer 的监听器（:0 随机端口时暴露实际地址）
 }
 
 func NewServer(opts ...ServerOption) *Server {
@@ -129,7 +139,10 @@ func (s *Server) Start(ctx context.Context) error {
 
 	// Start the MCP server
 	go func() {
-		if err := s.startMCPServer(); err != nil {
+		// http.ErrServerClosed = Stop 主动关闭（含中间件模式自建实例），
+		// 不是启动失败——setErr 会留下粘性错误，让本次 Stop 返回错误、
+		// 后续 Start 永久失败
+		if err := s.startMCPServer(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			s.setErr(err)
 			s.stopKeepaliveServer(ctx)
 		}
@@ -160,8 +173,11 @@ func (s *Server) Stop(ctx context.Context) error {
 	s.mu.Lock()
 	sseServer := s.sseServer
 	httpServer := s.httpServer
+	outerServer := s.outerServer
 	s.sseServer = nil
 	s.httpServer = nil
+	s.outerServer = nil
+	s.outerListener = nil
 	s.setErrLocked(nil) // 清 sticky err，避免瞬时错误导致后续 Start 永久失败
 	s.mu.Unlock()
 
@@ -173,6 +189,12 @@ func (s *Server) Stop(ctx context.Context) error {
 	if httpServer != nil {
 		if err := httpServer.Shutdown(ctx); err != nil {
 			LogErrorf("http server shutdown failed: %s", err.Error())
+		}
+	}
+	if outerServer != nil {
+		// 中间件模式下 mcp-go 内部 server 未启动，这里的自建实例需单独关闭
+		if err := outerServer.Shutdown(ctx); err != nil {
+			LogErrorf("http middleware server shutdown failed: %s", err.Error())
 		}
 	}
 
@@ -240,11 +262,21 @@ func (s *Server) startMCPServer() error {
 		return errors.New("MCP server instance is nil")
 	}
 
+	// startFail 统一收口启动失败：http.ErrServerClosed 是 Stop 主动关闭的
+	// 哨兵（各监听路径 Serve/ListenAndServe 的正常返回），按成功处理，
+	// 不打错误日志、不留粘性错误。
+	startFail := func(err error) error {
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
+		}
+		LogErrorf("MCP server start failed: %s", err.Error())
+		return fmt.Errorf("start MCP server: %w", err)
+	}
+
 	switch s.serverType {
 	case ServerTypeStdio:
 		if err := server.ServeStdio(s.mcpServer); err != nil {
-			LogErrorf("MCP server start failed: %s", err.Error())
-			return errors.New("start MCP server: " + err.Error())
+			return startFail(err)
 		}
 
 	case ServerTypeSSE:
@@ -254,17 +286,22 @@ func (s *Server) startMCPServer() error {
 		if err := sseServer.Start(s.serverAddr); err != nil {
 			s.sseServer = nil
 			// 不能用 Fatalf：会 os.Exit 杀死整个 kratos 应用
-			LogErrorf("MCP server start failed: %s", err.Error())
-			return errors.New("start MCP server: " + err.Error())
+			return startFail(err)
 		}
 
 	case ServerTypeHTTP:
 		httpServer := server.NewStreamableHTTPServer(s.mcpServer, s.httpOpts...)
 		s.httpServer = httpServer
+		if len(s.httpMiddlewares) > 0 {
+			if err := s.startHTTPWithMiddleware(httpServer); err != nil {
+				s.httpServer = nil
+				return startFail(err)
+			}
+			return nil
+		}
 		if err := httpServer.Start(s.serverAddr); err != nil {
 			s.httpServer = nil
-			LogErrorf("MCP server start failed: %s", err.Error())
-			return errors.New("start MCP server: " + err.Error())
+			return startFail(err)
 		}
 
 	case ServerTypeInProcess:
@@ -274,6 +311,39 @@ func (s *Server) startMCPServer() error {
 	}
 
 	return nil
+}
+
+// buildHTTPHandlerChain 按声明顺序组合中间件（最外层 = 首个中间件），
+// 最内层为 StreamableHTTP 服务本体。
+func (s *Server) buildHTTPHandlerChain(httpServer *server.StreamableHTTPServer) http.Handler {
+	var handler http.Handler = httpServer
+	for i := len(s.httpMiddlewares) - 1; i >= 0; i-- {
+		handler = s.httpMiddlewares[i](handler)
+	}
+	return handler
+}
+
+// startHTTPWithMiddleware 以 http.Handler 形态包装 StreamableHTTP 服务并经
+// 自建 net/http.Server 承载——中间件（如 AK/SK 鉴权）在请求进入 MCP 协议层
+// 之前完成拦截。无中间件时走 StreamableHTTPServer.Start 原路径。
+// 此路径绕开 mcp-go 内部 http.Server（其 Shutdown 变为 no-op），
+// Stop 需单独关闭 s.outerServer。
+func (s *Server) startHTTPWithMiddleware(httpServer *server.StreamableHTTPServer) error {
+	ln, err := net.Listen("tcp", s.serverAddr)
+	if err != nil {
+		return err
+	}
+
+	outer := &http.Server{
+		Handler:           s.buildHTTPHandlerChain(httpServer),
+		ReadHeaderTimeout: 30 * time.Second,
+	}
+	s.mu.Lock()
+	s.outerServer = outer
+	s.outerListener = ln
+	s.mu.Unlock()
+
+	return outer.Serve(ln)
 }
 
 func (s *Server) waitGroup(wg *sync.WaitGroup, ctx context.Context) error {
