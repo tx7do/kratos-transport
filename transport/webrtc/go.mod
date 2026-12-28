@@ -12,15 +12,15 @@ replace (
 
 require (
 	github.com/go-kratos/kratos/v2 v2.9.2
-	github.com/pion/webrtc/v4 v4.2.30
+	github.com/pion/webrtc/v4 v4.2.31
 	github.com/tx7do/go-utils/id v0.0.7
-	github.com/tx7do/kratos-transport/broker v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
 	github.com/tx7do/kratos-transport/transport v1.4.1
 )
 
 require (
 	github.com/bwmarrin/snowflake v0.3.0 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
@@ -30,7 +30,7 @@ require (
 	github.com/lithammer/shortuuid/v4 v4.3.0 // indirect
 	github.com/pion/datachannel v1.6.4 // indirect
 	github.com/pion/dtls/v3 v3.1.16 // indirect
-	github.com/pion/ice/v4 v4.4.10 // indirect
+	github.com/pion/ice/v4 v4.4.11 // indirect
 	github.com/pion/interceptor v0.1.53 // indirect
 	github.com/pion/logging v0.2.4 // indirect
 	github.com/pion/mdns/v2 v2.2.2 // indirect

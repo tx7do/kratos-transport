@@ -14,8 +14,8 @@ replace (
 require (
 	github.com/go-kratos/kratos/v2 v2.9.2
 	github.com/stretchr/testify v1.12.1
-	github.com/tx7do/kratos-transport/broker v1.4.1
-	github.com/tx7do/kratos-transport/broker/rocketmq v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
+	github.com/tx7do/kratos-transport/broker/rocketmq v1.4.2
 	github.com/tx7do/kratos-transport/testing v1.1.3
 	github.com/tx7do/kratos-transport/transport v1.4.1
 	github.com/tx7do/kratos-transport/transport/keepalive v1.4.1
@@ -28,7 +28,7 @@ require (
 	github.com/aliyunmq/mq-http-go-sdk v1.0.3 // indirect
 	github.com/apache/rocketmq-client-go/v2 v2.1.2 // indirect
 	github.com/apache/rocketmq-clients/golang/v5 v5.1.4 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/census-instrumentation/opencensus-proto v0.4.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dchest/siphash v1.2.3 // indirect

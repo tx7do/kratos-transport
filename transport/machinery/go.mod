@@ -12,7 +12,7 @@ replace (
 
 require (
 	github.com/RichardKnop/logging v0.0.0-20251209231334-9b7145a2bbb1
-	github.com/RichardKnop/machinery/v2 v2.5.1
+	github.com/RichardKnop/machinery/v2 v2.6.0
 	github.com/go-kratos/kratos/v2 v2.9.2
 	github.com/stretchr/testify v1.12.1
 	github.com/tx7do/kratos-transport/tracing v1.2.0
@@ -48,7 +48,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sts v1.57.3 // indirect
 	github.com/aws/smithy-go v1.32.1 // indirect
 	github.com/bradfitz/gomemcache v0.0.0-20260422231931-4d751bb6e37c // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
@@ -66,7 +66,7 @@ require (
 	github.com/rabbitmq/amqp091-go v1.17.0 // indirect
 	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/robfig/cron/v3 v3.0.1 // indirect
-	github.com/tx7do/kratos-transport/broker v1.4.1 // indirect
+	github.com/tx7do/kratos-transport/broker v1.4.2 // indirect
 	github.com/tx7do/kratos-transport/transport v1.4.1 // indirect
 	github.com/xdg-go/scram v1.4.1 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect

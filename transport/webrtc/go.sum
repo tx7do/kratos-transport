@@ -1,7 +1,7 @@
 github.com/bwmarrin/snowflake v0.3.0 h1:xm67bEhkKh6ij1790JB83OujPR5CzNe8QuQqAgISZN0=
 github.com/bwmarrin/snowflake v0.3.0/go.mod h1:NdZxfVWX+oR6y2K0o6qAYv6gIOP9rjG0/E9WsDpxqwE=
-github.com/cenkalti/backoff/v7 v7.1.3 h1:IK+utPRJ5V80Qpvvr9KLvtOZYr9jVnHQ6k5TFsC49Rk=
-github.com/cenkalti/backoff/v7 v7.1.3/go.mod h1:qcKBGwsu4hpxHtQ8tWYsQ+ifzx2+sS+Xx/3jfe30lI8=
+github.com/cenkalti/backoff/v7 v7.1.4 h1:hlCGWVHZ0UmpGeVIOTjni4N+0yWdHJ0pAZ6infjLz2U=
+github.com/cenkalti/backoff/v7 v7.1.4/go.mod h1:qcKBGwsu4hpxHtQ8tWYsQ+ifzx2+sS+Xx/3jfe30lI8=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
@@ -39,8 +39,8 @@ github.com/pion/datachannel v1.6.4 h1:yFynqnFQ2Z+R01+kJmcU6SAMemRst972ZjKJVtb8/4
 github.com/pion/datachannel v1.6.4/go.mod h1:AyOmAGX4Y8UHfhGTXwL5bwpIfCD2GPxfm2+h00WJ7nQ=
 github.com/pion/dtls/v3 v3.1.16 h1:xZgZsNO24nM3wNGHvmKCt/6J6nwy6KORjFY0YlQGDdA=
 github.com/pion/dtls/v3 v3.1.16/go.mod h1:iKFQNYrjsN2TiA2YKKMqB9MOZaFpjFULBI/A4sW0eyc=
-github.com/pion/ice/v4 v4.4.10 h1:UP4izFQIMWo8U6/bf9iko39SFw44sewY7OuTiQfen8Q=
-github.com/pion/ice/v4 v4.4.10/go.mod h1:zCRRg4Mkpdbx9B+75fd4z2APvIXeIraeUOB7IMPt8mU=
+github.com/pion/ice/v4 v4.4.11 h1:9OV5dQYnUEgTg44M+umIN3S40IeaGQXGDMXghCMYO3k=
+github.com/pion/ice/v4 v4.4.11/go.mod h1:zCRRg4Mkpdbx9B+75fd4z2APvIXeIraeUOB7IMPt8mU=
 github.com/pion/interceptor v0.1.53 h1:W00SNb3dy49iduRTFcXm5uy9nSF3nNp+QiHjWQOAEjA=
 github.com/pion/interceptor v0.1.53/go.mod h1:Xz4HoJ6MgrDNWgbxYHLLfFhGdxZl8RpM4ba/NBzJh68=
 github.com/pion/logging v0.2.4 h1:tTew+7cmQ+Mc1pTBLKH2puKsOvhm32dROumOZ655zB8=
@@ -65,8 +65,8 @@ github.com/pion/transport/v5 v5.1.7 h1:cE0CkAEx6jEco/XExkh5Ghv6y0YPoGIKlORQrpktk
 github.com/pion/transport/v5 v5.1.7/go.mod h1:Qxw6fCEjFWQkRDZOhS4Vf+neJBcihauvA3uyEa1J1F0=
 github.com/pion/turn/v5 v5.1.5 h1:Ux4t9heYBvjbMlEtBEpSxnjNedLqKHDSK23R/My/aH8=
 github.com/pion/turn/v5 v5.1.5/go.mod h1:WWrBGLJZX0b24yPOpHwvJc8eBFFXMhf75XgiBtlMHxs=
-github.com/pion/webrtc/v4 v4.2.30 h1:qQPRWJRy2H7YBrV8x8UdVmW8jmITvUrgIrjknKfUG1M=
-github.com/pion/webrtc/v4 v4.2.30/go.mod h1:HTJGRvhPPfQTSeDQ6sDepMBrouATgNNbX9GG27NmTm8=
+github.com/pion/webrtc/v4 v4.2.31 h1:Nc5hBX4JtBUr7k7D79Z27wJsa3laz9sqVjWSrCsxf/o=
+github.com/pion/webrtc/v4 v4.2.31/go.mod h1:jejJsqzZ1tZ96/ck0kEr8pYuzI70FxJbyv+OuolSJLM=
 github.com/rogpeppe/go-internal v1.13.1 h1:KvO1DLK/DRN07sQ1LQKScxyZJuNnedQ5/wKSR38lUII=
 github.com/rogpeppe/go-internal v1.13.1/go.mod h1:uMEvuHeurkdAXX61udpOXGD/AzZDWNMNyH2VO9fmH0o=
 github.com/rs/xid v1.6.0 h1:fV591PaemRlL6JfRxGDEPl69wICngIQ3shQtzfy2gxU=

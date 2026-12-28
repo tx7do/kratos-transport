@@ -15,7 +15,7 @@ require (
 	github.com/go-kratos/kratos/v2 v2.9.2
 	github.com/gogap/errors v0.0.0-20210818113853-edfbba0ddea9
 	github.com/stretchr/testify v1.12.1
-	github.com/tx7do/kratos-transport/broker v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
 	github.com/tx7do/kratos-transport/testing v1.1.3
 	github.com/tx7do/kratos-transport/tracing v1.2.0
 	go.opentelemetry.io/otel v1.48.0
@@ -24,7 +24,7 @@ require (
 
 require (
 	contrib.go.opencensus.io/exporter/ocagent v0.7.0 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/census-instrumentation/opencensus-proto v0.4.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dchest/siphash v1.2.3 // indirect

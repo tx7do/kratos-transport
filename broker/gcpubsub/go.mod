@@ -12,7 +12,7 @@ require (
 	cloud.google.com/go/pubsub/v2 v2.10.0
 	github.com/go-kratos/kratos/v2 v2.9.2
 	github.com/stretchr/testify v1.12.1
-	github.com/tx7do/kratos-transport/broker v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
 	github.com/tx7do/kratos-transport/testing v1.1.3
 	google.golang.org/api v0.319.0
 )
@@ -23,7 +23,7 @@ require (
 	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	cloud.google.com/go/iam v1.16.0 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect

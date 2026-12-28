@@ -20,7 +20,7 @@ require (
 
 require (
 	github.com/agnivade/levenshtein v1.2.2 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/coder/websocket v1.8.17 // indirect
 	github.com/go-kratos/aegis v0.2.0 // indirect
@@ -33,7 +33,7 @@ require (
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/sosodev/duration v1.4.0 // indirect
-	github.com/tx7do/kratos-transport/broker v1.4.1 // indirect
+	github.com/tx7do/kratos-transport/broker v1.4.2 // indirect
 	github.com/tx7do/kratos-transport/tracing v1.2.0 // indirect
 	github.com/vektah/gqlparser/v2 v2.5.67 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect

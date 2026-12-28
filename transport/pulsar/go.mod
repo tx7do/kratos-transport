@@ -14,8 +14,8 @@ replace (
 require (
 	github.com/go-kratos/kratos/v2 v2.9.2
 	github.com/stretchr/testify v1.12.1
-	github.com/tx7do/kratos-transport/broker v1.4.1
-	github.com/tx7do/kratos-transport/broker/pulsar v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
+	github.com/tx7do/kratos-transport/broker/pulsar v1.4.2
 	github.com/tx7do/kratos-transport/testing v1.1.3
 	github.com/tx7do/kratos-transport/transport v1.4.1
 	github.com/tx7do/kratos-transport/transport/keepalive v1.4.1
@@ -26,12 +26,12 @@ require (
 require (
 	github.com/AthenZ/athenz v1.12.54 // indirect
 	github.com/DataDog/zstd v1.5.7 // indirect
-	github.com/RoaringBitmap/roaring/v2 v2.36.0 // indirect
+	github.com/RoaringBitmap/roaring/v2 v2.37.0 // indirect
 	github.com/apache/pulsar-client-go v0.21.0 // indirect
 	github.com/ardielle/ardielle-go v1.5.2 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
-	github.com/bits-and-blooms/bitset v1.30.2 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/bits-and-blooms/bitset v1.30.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/emirpasic/gods v1.18.1 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect

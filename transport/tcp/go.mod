@@ -13,13 +13,13 @@ replace (
 require (
 	github.com/go-kratos/kratos/v2 v2.9.2
 	github.com/tx7do/go-utils/id v0.0.7
-	github.com/tx7do/kratos-transport/broker v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
 	github.com/tx7do/kratos-transport/transport v1.4.1
 )
 
 require (
 	github.com/bwmarrin/snowflake v0.3.0 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect

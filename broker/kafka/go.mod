@@ -13,7 +13,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/segmentio/kafka-go v0.4.51
 	github.com/stretchr/testify v1.12.1
-	github.com/tx7do/kratos-transport/broker v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
 	github.com/tx7do/kratos-transport/testing v1.1.3
 	github.com/tx7do/kratos-transport/tracing v1.2.0
 	go.opentelemetry.io/otel v1.48.0
@@ -21,7 +21,7 @@ require (
 )
 
 require (
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect

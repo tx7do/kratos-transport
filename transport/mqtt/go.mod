@@ -14,15 +14,15 @@ replace (
 require (
 	github.com/go-kratos/kratos/v2 v2.9.2
 	github.com/stretchr/testify v1.12.1
-	github.com/tx7do/kratos-transport/broker v1.4.1
-	github.com/tx7do/kratos-transport/broker/mqtt v1.4.1
+	github.com/tx7do/kratos-transport/broker v1.4.2
+	github.com/tx7do/kratos-transport/broker/mqtt v1.4.2
 	github.com/tx7do/kratos-transport/testing v1.1.3
 	github.com/tx7do/kratos-transport/transport v1.4.1
 	github.com/tx7do/kratos-transport/transport/keepalive v1.4.1
 )
 
 require (
-	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.4 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/eclipse/paho.mqtt.golang v1.5.2 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
